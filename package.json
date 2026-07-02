@@ -1,0 +1,21 @@
+{
+  "name": "library-management-system",
+  "private": true,
+  "description": "BookNest – Library Management System",
+  "scripts": {
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm run dev --prefix frontend",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently -k -n \"backend,frontend\" -c \"blue,green\" \"npm run start:backend\" \"npm run start:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "cloudinary": "^1.41.3",
+    "dotenv": "^17.3.1",
+    "multer": "^2.1.1",
+    "multer-storage-cloudinary": "^4.0.0",
+    "react-pdf": "^10.4.1"
+  }
+}

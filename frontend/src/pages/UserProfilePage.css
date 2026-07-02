@@ -1,0 +1,225 @@
+.settings-page {
+  flex: 1;
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+.settings-page h1 {
+  margin-bottom: 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .settings-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}
+
+.settings-nav {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .settings-nav {
+    width: 220px;
+  }
+}
+
+.settings-nav-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+.settings-section-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .settings-section-select {
+    display: none;
+  }
+}
+
+.settings-nav-desktop {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .settings-nav-desktop {
+    display: flex;
+  }
+}
+
+.settings-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.settings-nav-btn:hover {
+  background: #f5f5f5;
+}
+
+.settings-nav-btn.active {
+  background: rgba(255, 107, 53, 0.12);
+  border-color: rgba(255, 107, 53, 0.35);
+  color: var(--color-primary, #ff6b35);
+  font-weight: 600;
+}
+
+.settings-nav-btn.danger:not(.active) {
+  color: #991b1b;
+}
+
+.settings-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.settings-card:last-child {
+  margin-bottom: 0;
+}
+
+.settings-back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--color-primary, #ff6b35);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.settings-back-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Avatar Upload Button ── */
+.avatar-upload-btn {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avatar-upload-btn:hover {
+  border-color: var(--color-primary, #ff6b35);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.18);
+}
+
+.avatar-upload-btn:focus-visible {
+  outline: 2px solid var(--color-primary, #ff6b35);
+  outline-offset: 2px;
+}
+
+.avatar-upload-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-upload-initials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-primary, #ff6b35);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.avatar-upload-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.avatar-upload-btn:hover .avatar-upload-overlay,
+.avatar-upload-btn:focus-visible .avatar-upload-overlay {
+  opacity: 1;
+}
+
+.avatar-upload-btn:disabled {
+  cursor: wait;
+}
+
+.avatar-upload-btn:disabled .avatar-upload-overlay {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Spinner */
+.avatar-upload-spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: avatar-spin 0.7s linear infinite;
+}
+
+@keyframes avatar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
